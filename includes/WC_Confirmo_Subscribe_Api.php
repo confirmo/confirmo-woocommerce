@@ -43,6 +43,7 @@ class WC_Confirmo_Subscribe_Api
                 'Content-Type' => 'application/json',
                 'X-Payment-Module' => 'WooCommerce',
             ],
+            'redirection' => 0,
         ];
 
         if ($body !== null) {

@@ -4,7 +4,7 @@ Accept cryptocurrency payments on your WooCommerce store with [Confirmo](https:/
 
 | | |
 | --- | --- |
-| **Stable version** | 2.10.0 |
+| **Stable version** | 2.10.1 |
 | **Requires WordPress** | 6.2 or higher |
 | **Tested up to** | 6.7 |
 | **Requires PHP** | 7.4 or higher |

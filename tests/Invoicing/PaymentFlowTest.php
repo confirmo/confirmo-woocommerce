@@ -35,7 +35,7 @@ class PaymentFlowTest extends ConfirmoTestCase
     {
         $order = $this->makeOrder($this->makeSimpleProduct('25.00'));
 
-        $this->stubApi('/api/v3/invoices/inv-1', ['id' => 'inv-1', 'status' => 'PAID']);
+        $this->stubApi('/api/v3/invoices/inv-1', ['id' => 'inv-1', 'reference' => (string) $order->get_id(), 'status' => 'PAID']);
 
         $status = $this->postCallback(wp_json_encode([
             'id' => 'inv-1',
@@ -55,7 +55,7 @@ class PaymentFlowTest extends ConfirmoTestCase
     {
         $order = $this->makeOrder($this->makeSimpleProduct('25.00'));
 
-        $this->stubApi('/api/v3/invoices/inv-1', ['id' => 'inv-1', 'status' => 'EXPIRED']);
+        $this->stubApi('/api/v3/invoices/inv-1', ['id' => 'inv-1', 'reference' => (string) $order->get_id(), 'status' => 'EXPIRED']);
 
         $status = $this->postCallback(wp_json_encode([
             'id' => 'inv-1',

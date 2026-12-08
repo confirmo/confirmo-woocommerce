@@ -700,7 +700,7 @@ class WC_Confirmo_Gateway extends WC_Payment_Gateway
             }
 
             // Invoice status verification via API Confirmo
-            $verified_status = $this->verifyInvoiceStatus($data['id']);
+            $verified_status = $this->verifyInvoiceStatus($data['id'] ?? null, (string) $order->get_id());
 
             // Checking if the states are compatible
             if ($verified_status !== false) {
@@ -787,7 +787,8 @@ class WC_Confirmo_Gateway extends WC_Payment_Gateway
             'headers' => $headers,
             'body' => wp_json_encode($body),
             'method' => 'POST',
-            'data_format' => 'body'
+            'data_format' => 'body',
+            'redirection' => 0,
         ]);
 
         if (is_wp_error($response)) {
@@ -909,19 +910,25 @@ class WC_Confirmo_Gateway extends WC_Payment_Gateway
     /**
      * Verifies invoice status against Confirmo API
      *
-     * @param $invoice_id
+     * @param mixed $invoice_id
+     * @param string $order_reference
      * @return false|mixed
      */
-    private function verifyInvoiceStatus($invoice_id)
+    private function verifyInvoiceStatus($invoice_id, string $order_reference)
     {
+        if (!is_string($invoice_id) || !preg_match('/^[A-Za-z0-9_-]{1,64}$/', $invoice_id)) {
+            return false;
+        }
+
         $api_key = $this->apiKey;
-        $url = CONFIRMO_API_URL . '/api/v3/invoices/' . $invoice_id;
+        $url = CONFIRMO_API_URL . '/api/v3/invoices/' . rawurlencode($invoice_id);
 
         $response = wp_remote_get($url, [
             'headers' => [
                 'Authorization' => 'Bearer ' . $api_key,
                 'Content-Type' => 'application/json',
-            ]
+            ],
+            'redirection' => 0,
         ]);
 
         if (is_wp_error($response)) {
@@ -931,6 +938,10 @@ class WC_Confirmo_Gateway extends WC_Payment_Gateway
 
         $response_body = wp_remote_retrieve_body($response);
         $invoice_data = json_decode($response_body, true);
+
+        if (!isset($invoice_data['reference']) || (string) $invoice_data['reference'] !== $order_reference) {
+            return false;
+        }
 
         if (isset($invoice_data['status'])) {
             return $invoice_data['status'];
@@ -1072,7 +1083,8 @@ class WC_Confirmo_Gateway extends WC_Payment_Gateway
                 'Content-Type' => 'application/json',
                 'X-Payment-Module' => 'WooCommerce'
             ],
-            'body' => wp_json_encode($data)
+            'body' => wp_json_encode($data),
+            'redirection' => 0,
         ]);
 
         return $response;

@@ -244,6 +244,7 @@ class WC_Confirmo_Settings
                     'Content-Type' => 'application/json',
                     'X-Payment-Module' => 'WooCommerce'
                 ],
+                'redirection' => 0,
             ]);
 
             $response_body = wp_remote_retrieve_body($response);

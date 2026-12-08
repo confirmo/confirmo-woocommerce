@@ -77,7 +77,7 @@ class StatusMappingTest extends ConfirmoTestCase
 
     private function callbackWithConfirmoSaying(WC_Order $order, string $status): void
     {
-        $this->stubApi('/api/v3/invoices/inv-1', ['id' => 'inv-1', 'status' => $status]);
+        $this->stubApi('/api/v3/invoices/inv-1', ['id' => 'inv-1', 'reference' => (string) $order->get_id(), 'status' => $status]);
 
         $response = $this->postCallback(wp_json_encode([
             'id' => 'inv-1',

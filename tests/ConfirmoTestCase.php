@@ -24,7 +24,7 @@ abstract class ConfirmoTestCase extends TestCase
     /** @var array<string, array{status: int, body: mixed}> URL fragment => response */
     private $httpStubs = [];
 
-    /** @var array<int, array{url: string, body: array}> every stubbed request, in order */
+    /** @var array<int, array{url: string, body: array, args: array}> every stubbed request, in order */
     protected $httpCalls = [];
 
     /** @var string|null */
@@ -179,7 +179,7 @@ abstract class ConfirmoTestCase extends TestCase
             $decoded = json_decode($args['body'], true);
             $body = is_array($decoded) ? $decoded : [];
         }
-        $this->httpCalls[] = ['url' => $url, 'body' => $body];
+        $this->httpCalls[] = ['url' => $url, 'body' => $body, 'args' => $args];
 
         // A request to this very site is the one thing that must really travel:
         // it is how the webhook endpoint's routing gets tested at all. Opted in
