@@ -37,8 +37,12 @@ services:
       WORDPRESS_DB_PASSWORD: wordpress
       # An unroutable API host, so a request the suite failed to stub cannot
       # reach the real Confirmo API even by accident.
-      WORDPRESS_CONFIG_EXTRA: |
+      # WooCommerce with Subscriptions outgrows PHP's default 128M when wp-cli
+      # boots it; WordPress raises the limit to this on load. Shared with the
+      # cli service, since wp-config reads it from the running container.
+      WORDPRESS_CONFIG_EXTRA: &config_extra |
         define('CONFIRMO_API_URL', 'https://api.confirmo.test');
+        define('WP_MEMORY_LIMIT', '256M');
       # WordPress' own notices would otherwise bury the suite's output; PHPUnit
       # reports what actually failed.
       WP_CLI_CACHE_DIR: /tmp/wp-cli-cache
@@ -61,6 +65,7 @@ services:
       WORDPRESS_DB_NAME: wordpress
       WORDPRESS_DB_USER: wordpress
       WORDPRESS_DB_PASSWORD: wordpress
+      WORDPRESS_CONFIG_EXTRA: *config_extra
       # www-data has no home directory in this image.
       WP_CLI_CACHE_DIR: /tmp/wp-cli-cache
     volumes:
