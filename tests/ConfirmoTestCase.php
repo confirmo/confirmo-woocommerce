@@ -60,6 +60,7 @@ abstract class ConfirmoTestCase extends TestCase
             'confirmo_gate_config_options',
             'confirmo_subscribe_config_options',
             'woocommerce_confirmo_subscribe_settings',
+            'woocommerce_confirmo_settings',
         ] as $option) {
             $this->savedOptions[$option] = get_option($option);
         }
@@ -388,6 +389,28 @@ abstract class ConfirmoTestCase extends TestCase
         $order->save();
 
         return $order;
+    }
+
+    protected function makeCheckoutOrder(WC_Product $product, int $quantity = 1): WC_Order
+    {
+        $order = $this->makeOrder($product, $quantity);
+        $order->set_payment_method('confirmo');
+        $order->save();
+
+        return $order;
+    }
+
+    protected function invoiceFor(WC_Order $order, string $status, string $id = 'inv-1'): array
+    {
+        return [
+            'id' => $id,
+            'reference' => (string) $order->get_id(),
+            'status' => $status,
+            'merchantAmount' => [
+                'amount' => (string) $order->get_total(),
+                'currency' => $order->get_currency(),
+            ],
+        ];
     }
 
     /**

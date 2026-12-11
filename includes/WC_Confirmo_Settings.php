@@ -153,16 +153,51 @@ class WC_Confirmo_Settings
     public static function configApiKeyCallback(): void
     {
         $options = get_option('confirmo_gate_config_options');
-        $value = isset($options['api_key']) ? esc_attr($options['api_key']) : '';
-        echo('<input type="text" id="api_key" name="confirmo_gate_config_options[api_key]" value="' . esc_attr($value) . '" size="70" required>');
+        $rejected = self::hasSettingsError(['api_key_required', 'api_key_error']);
+        echo '<style>#api_key.confirmo-invalid, #callback_password:not(:placeholder-shown):invalid, #callback_password.confirmo-invalid { border-color: #d63638; box-shadow: 0 0 0 1px #d63638; }</style>';
+        echo '<input type="password" id="api_key" name="confirmo_gate_config_options[api_key]" value=""'
+            . self::savedSecretPlaceholder((string) ($options['api_key'] ?? ''))
+            . ' size="70"'
+            . ($rejected ? ' class="confirmo-invalid" aria-invalid="true"' : '')
+            . ' autocomplete="new-password">';
     }
 
     public static function configCallbackPasswordCallback(): void
     {
         $options = get_option('confirmo_gate_config_options');
-        $value = isset($options['callback_password']) ? esc_attr($options['callback_password']) : '';
         echo '<p style="font-size: 13px; margin-bottom: 10px;">' . esc_html__('Signs the callbacks Confirmo sends for Checkout payments. Applies to Confirmo Checkout only — Confirmo Subscribe webhooks are verified against Confirmo\'s published signing key and need nothing configured here.', 'confirmo-for-woocommerce') . '</p>';
-        echo('<input type="text" id="callback_password" name="confirmo_gate_config_options[callback_password]" value="' . esc_attr($value) . '" required>');
+        $rejected = self::hasSettingsError(['callback_password_shape', 'callback_password_error']);
+        echo '<input type="password" id="callback_password" name="confirmo_gate_config_options[callback_password]" value=""'
+            . self::savedSecretPlaceholder((string) ($options['callback_password'] ?? ''))
+            . ' size="20" pattern="[A-Za-z0-9]{16}"'
+            . ' title="' . esc_attr__('16 letters and digits, as issued by Confirmo', 'confirmo-for-woocommerce') . '"'
+            . ($rejected ? ' class="confirmo-invalid" aria-invalid="true"' : '')
+            . ' autocomplete="new-password">';
+    }
+
+    private static function isCallbackPasswordShape(string $password): bool
+    {
+        return (bool) preg_match('/^[A-Za-z0-9]{16}$/', $password);
+    }
+
+    private static function hasSettingsError(array $codes): bool
+    {
+        foreach (get_settings_errors('confirmo_gate_config_config') as $error) {
+            if (in_array($error['code'], $codes, true)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private static function savedSecretPlaceholder(string $saved): string
+    {
+        if ($saved === '') {
+            return '';
+        }
+
+        return ' placeholder="' . esc_attr(str_repeat('•', 12) . substr($saved, -4)) . '"';
     }
 
     public static function configSettlementCurrencyCallback(): void
@@ -232,63 +267,68 @@ class WC_Confirmo_Settings
 
         $new_input['enabled'] = 'yes';
 
-        if (isset($input['api_key'])) {
-            $api_key = sanitize_text_field($input['api_key']);
-            $new_input['api_key'] = $api_key;
-
-            $url = CONFIRMO_API_URL . '/api/v3/currencies';
-
-            $response = wp_remote_get($url, [
-                'headers' => [
-                    'Authorization' => 'Bearer ' . $input['api_key'],
-                    'Content-Type' => 'application/json',
-                    'X-Payment-Module' => 'WooCommerce'
-                ],
-                'redirection' => 0,
-            ]);
-
-            $response_body = wp_remote_retrieve_body($response);
-            $response_data = json_decode($response_body, true);
-
-            if (isset($response_data['errors']) && count($response_data['errors']) > 0) {
-                add_settings_error('confirmo_gate_config_config', 'api_key_error', 'Provided API key is not valid, please re-check them.', 'error');
-            }
-        }
-
         $stored = get_option('confirmo_gate_config_options');
+        $stored_api_key = is_array($stored) ? (string) ($stored['api_key'] ?? '') : '';
         $stored_password = is_array($stored) ? (string) ($stored['callback_password'] ?? '') : '';
+
+        $api_key = isset($input['api_key'])
+            ? trim(sanitize_text_field((string) $input['api_key']))
+            : '';
+
+        if ($api_key === '' && $stored_api_key === '') {
+            $new_input['api_key'] = '';
+
+            add_settings_error(
+                'confirmo_gate_config_config',
+                'api_key_required',
+                __('API key is required. Confirmo is hidden at checkout until one is saved.', 'confirmo-for-woocommerce'),
+                'error'
+            );
+        } elseif ($api_key === '' || $api_key === $stored_api_key) {
+            $new_input['api_key'] = $stored_api_key;
+        } elseif (self::apiKeyRejected($api_key)) {
+            $new_input['api_key'] = $stored_api_key;
+
+            add_settings_error(
+                'confirmo_gate_config_config',
+                'api_key_error',
+                $stored_api_key === ''
+                    ? __('Provided API key is not valid, please re-check it.', 'confirmo-for-woocommerce')
+                    : __('Provided API key is not valid, please re-check it. Your previously saved API key has been kept.', 'confirmo-for-woocommerce'),
+                'error'
+            );
+        } else {
+            $new_input['api_key'] = $api_key;
+        }
 
         $callback_password = isset($input['callback_password'])
             ? trim(sanitize_text_field((string) $input['callback_password']))
             : '';
 
-        if ($callback_password !== '') {
-            $new_input['callback_password'] = $callback_password;
-
-            // Saved either way — whatever Confirmo issues is what has to be
-            // stored, and rejecting an unfamiliar shape would lock a merchant out
-            // of their own settings if that shape ever changes. But a truncated
-            // paste is otherwise invisible until every callback is being refused,
-            // and the only trace is a log row, so say so now.
-            if (strlen($callback_password) !== 16 || !ctype_alnum($callback_password)) {
-                add_settings_error(
-                    'confirmo_gate_config_config',
-                    'callback_password_shape',
-                    __('Callback Password saved, but it does not look like the 16-character value Confirmo issues. If it was pasted incompletely, Confirmo payment notifications will be rejected and paid orders will stay pending.', 'confirmo-for-woocommerce'),
-                    'warning'
-                );
-            }
-        } else {
+        if ($callback_password !== '' && !self::isCallbackPasswordShape($callback_password)) {
             $new_input['callback_password'] = $stored_password;
 
             add_settings_error(
                 'confirmo_gate_config_config',
-                'callback_password_error',
+                'callback_password_shape',
                 $stored_password === ''
-                    ? __('Callback Password is required. Confirmo callbacks are rejected until one is saved.', 'confirmo-for-woocommerce')
-                    : __('Callback Password cannot be empty. Your previously saved password has been kept.', 'confirmo-for-woocommerce'),
+                    ? __('Callback Password must be the 16-character value (letters and digits) Confirmo issues. It was not saved.', 'confirmo-for-woocommerce')
+                    : __('Callback Password must be the 16-character value (letters and digits) Confirmo issues. It was not saved; your previously saved password has been kept.', 'confirmo-for-woocommerce'),
                 'error'
             );
+        } elseif ($callback_password !== '') {
+            $new_input['callback_password'] = $callback_password;
+        } else {
+            $new_input['callback_password'] = $stored_password;
+
+            if ($stored_password === '') {
+                add_settings_error(
+                    'confirmo_gate_config_config',
+                    'callback_password_error',
+                    __('Callback Password is required. Confirmo is hidden at checkout until one is saved.', 'confirmo-for-woocommerce'),
+                    'error'
+                );
+            }
         }
 
         if (isset($input['settlement_currency'])) {
@@ -308,6 +348,31 @@ class WC_Confirmo_Settings
         }
 
         return $new_input;
+    }
+
+    private static function apiKeyRejected(string $api_key): bool
+    {
+        $response = wp_remote_get(CONFIRMO_API_URL . '/api/v3/currencies', [
+            'headers' => [
+                'Authorization' => 'Bearer ' . $api_key,
+                'Content-Type' => 'application/json',
+                'X-Payment-Module' => 'WooCommerce'
+            ],
+            'redirection' => 0,
+        ]);
+
+        if (is_wp_error($response)) {
+            return false;
+        }
+
+        $code = (int) wp_remote_retrieve_response_code($response);
+        if ($code === 401 || $code === 403) {
+            return true;
+        }
+
+        $response_data = json_decode(wp_remote_retrieve_body($response), true);
+
+        return isset($response_data['errors']) && count($response_data['errors']) > 0;
     }
 
 }

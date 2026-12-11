@@ -1,0 +1,665 @@
+# Copyright (C) 2026 Confirmo.com
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Confirmo Cryptocurrency Payment Gateway for WooCommerce 2.10.2\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/confirmo-for-woocommerce\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-11T11:56:36+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: confirmo-for-woocommerce\n"
+
+#. Plugin Name of the plugin
+#: confirmo-payment-gateway.php
+msgid "Confirmo Cryptocurrency Payment Gateway for WooCommerce"
+msgstr ""
+
+#. Description of the plugin
+#: confirmo-payment-gateway.php
+msgid "Accept payments in Bitcoin, Ethereum, USDT, USDC, and more directly in WooCommerce. Fast, secure, and easy-to-use crypto payment gateway."
+msgstr ""
+
+#. Author of the plugin
+#: confirmo-payment-gateway.php
+msgid "Confirmo.com"
+msgstr ""
+
+#. Author URI of the plugin
+#: confirmo-payment-gateway.php
+msgid "https://confirmo.com"
+msgstr ""
+
+#: includes/class-confirmo-subscribe-blocks.php:61
+msgid "Recurring subscription paid in crypto via Confirmo."
+msgstr ""
+
+#: includes/WC_Confirmo_Gateway.php:81
+#: includes/WC_Confirmo_Gateway.php:83
+msgid "Confirmo"
+msgstr ""
+
+#: includes/WC_Confirmo_Gateway.php:82
+msgid "Settings have been moved. Please configure the gateway "
+msgstr ""
+
+#: includes/WC_Confirmo_Gateway.php:82
+#: includes/WC_Confirmo_Settings.php:215
+msgid "here"
+msgstr ""
+
+#: includes/WC_Confirmo_Gateway.php:185
+msgid "Confirmo Debug Information"
+msgstr ""
+
+#: includes/WC_Confirmo_Gateway.php:186
+msgid "If you encounter any issues, please download these debug logs and send them to plugin support."
+msgstr ""
+
+#: includes/WC_Confirmo_Gateway.php:191
+#: includes/WC_Confirmo_Gateway.php:330
+msgid "Time"
+msgstr ""
+
+#: includes/WC_Confirmo_Gateway.php:191
+#: includes/WC_Confirmo_Gateway.php:330
+msgid "Order ID"
+msgstr ""
+
+#: includes/WC_Confirmo_Gateway.php:191
+#: includes/WC_Confirmo_Gateway.php:330
+msgid "API Response"
+msgstr ""
+
+#: includes/WC_Confirmo_Gateway.php:191
+msgid "Redirect URL"
+msgstr ""
+
+#: includes/WC_Confirmo_Gateway.php:191
+msgid "Version"
+msgstr ""
+
+#: includes/WC_Confirmo_Gateway.php:207
+msgid "Download Debug Logs"
+msgstr ""
+
+#: includes/WC_Confirmo_Gateway.php:212
+msgid "Delete all logs"
+msgstr ""
+
+#: includes/WC_Confirmo_Gateway.php:215
+msgid "No debug logs available for the last day."
+msgstr ""
+
+#: includes/WC_Confirmo_Gateway.php:232
+msgid "Save Settings"
+msgstr ""
+
+#: includes/WC_Confirmo_Gateway.php:255
+msgid "Confirmo:"
+msgstr ""
+
+#: includes/WC_Confirmo_Gateway.php:256
+msgid "no Callback Password is set, so Confirmo is hidden at checkout until one is saved."
+msgstr ""
+
+#: includes/WC_Confirmo_Gateway.php:258
+msgid "Add your Callback Password"
+msgstr ""
+
+#: includes/WC_Confirmo_Gateway.php:312
+msgid "You do not have permission to download these logs."
+msgstr ""
+
+#: includes/WC_Confirmo_Gateway.php:330
+msgid "Plugin version"
+msgstr ""
+
+#: includes/WC_Confirmo_Gateway.php:352
+msgid "You do not have permission to delete these logs."
+msgstr ""
+
+#: includes/WC_Confirmo_Gateway.php:378
+msgid "Confirmo payment gate"
+msgstr ""
+
+#: includes/WC_Confirmo_Gateway.php:379
+msgid "Confirmo Payment"
+msgstr ""
+
+#: includes/WC_Confirmo_Gateway.php:389
+#: includes/WC_Confirmo_Gateway.php:390
+#: includes/WC_Confirmo_Gateway.php:570
+msgid "Settings"
+msgstr ""
+
+#: includes/WC_Confirmo_Gateway.php:398
+#: includes/WC_Confirmo_Gateway.php:399
+msgid "Logs"
+msgstr ""
+
+#: includes/WC_Confirmo_Gateway.php:439
+#: includes/WC_Confirmo_Gateway.php:458
+msgid "Confirmo Payment URL:"
+msgstr ""
+
+#: includes/WC_Confirmo_Gateway.php:593
+msgid "Your order will be completed once the payment receives sufficient confirmations."
+msgstr ""
+
+#: includes/WC_Confirmo_Gateway.php:593
+#: includes/WC_Confirmo_Gateway.php:600
+msgid "Your Confirmo Payment URL:"
+msgstr ""
+
+#: includes/WC_Confirmo_Gateway.php:595
+msgid "Your order is currently on hold, awaiting your payment."
+msgstr ""
+
+#: includes/WC_Confirmo_Gateway.php:600
+#: includes/WC_Confirmo_Gateway.php:602
+msgid "Your payment has been completed."
+msgstr ""
+
+#: includes/WC_Confirmo_Gateway.php:751
+msgid "Payment error: "
+msgstr ""
+
+#: includes/WC_Confirmo_Gateway.php:760
+msgid "Payment error: The Confirmo API response did not contain a url."
+msgstr ""
+
+#: includes/WC_Confirmo_Gateway.php:768
+msgid "Awaiting Confirmo payment."
+msgstr ""
+
+#: includes/WC_Confirmo_Gateway.php:803
+msgid "No conversion (the currency stays as it is)"
+msgstr ""
+
+#: includes/WC_Confirmo_Gateway.php:808
+#: includes/WC_Confirmo_Subscribe_Gateway.php:48
+msgid "Enable/Disable"
+msgstr ""
+
+#: includes/WC_Confirmo_Gateway.php:810
+msgid "Enable Confirmo Payment"
+msgstr ""
+
+#: includes/WC_Confirmo_Gateway.php:814
+msgid "API Key"
+msgstr ""
+
+#: includes/WC_Confirmo_Gateway.php:816
+msgid "Enter your Confirmo API Key here"
+msgstr ""
+
+#: includes/WC_Confirmo_Gateway.php:824
+msgid "Callback Password"
+msgstr ""
+
+#: includes/WC_Confirmo_Gateway.php:826
+msgid "Enter your Confirmo Callback Password"
+msgstr ""
+
+#: includes/WC_Confirmo_Gateway.php:834
+msgid "Settlement Currency"
+msgstr ""
+
+#: includes/WC_Confirmo_Gateway.php:837
+msgid "Settlement currency refers to the currency in which a crypto payment is finalized or settled."
+msgstr ""
+
+#: includes/WC_Confirmo_Gateway.php:931
+msgid "Payment instructions created, awaiting payment."
+msgstr ""
+
+#: includes/WC_Confirmo_Gateway.php:934
+msgid "Client selects crypto payment method, awaiting payment."
+msgstr ""
+
+#: includes/WC_Confirmo_Gateway.php:937
+msgid "Payment received, awaiting confirmations"
+msgstr ""
+
+#: includes/WC_Confirmo_Gateway.php:940
+msgid "Client needs to provide additional info to satisfy regulatory requirements."
+msgstr ""
+
+#: includes/WC_Confirmo_Gateway.php:943
+msgid "Payment confirmed, letting woocommerce decide whether to complete order or set to processing"
+msgstr ""
+
+#: includes/WC_Confirmo_Gateway.php:946
+msgid "Payment expired or insufficient amount"
+msgstr ""
+
+#: includes/WC_Confirmo_Gateway.php:949
+msgid "Payment confirmation failed"
+msgstr ""
+
+#: includes/WC_Confirmo_Gateway.php:952
+msgid "Payment blocked by Confirmo for compliance reasons. Contact Confirmo support for details."
+msgstr ""
+
+#: includes/WC_Confirmo_Gateway.php:975
+msgid "Order update status failed"
+msgstr ""
+
+#: includes/WC_Confirmo_Settings.php:16
+msgid "Confirmo Checkout — Main Settings"
+msgstr ""
+
+#: includes/WC_Confirmo_Settings.php:23
+msgid "Confirmo Checkout — Advanced Settings"
+msgstr ""
+
+#: includes/WC_Confirmo_Settings.php:30
+msgid "API Key (Checkout and Subscribe)"
+msgstr ""
+
+#: includes/WC_Confirmo_Settings.php:38
+msgid "Callback Password (Checkout only)"
+msgstr ""
+
+#: includes/WC_Confirmo_Settings.php:46
+msgid "Settlement Currency (Checkout only)"
+msgstr ""
+
+#: includes/WC_Confirmo_Settings.php:54
+msgid "Description on checkout page"
+msgstr ""
+
+#: includes/WC_Confirmo_Settings.php:71
+msgid "Adjust the settings for Confirmo payment gateway. For detailed installation guidance, refer to the "
+msgstr ""
+
+#: includes/WC_Confirmo_Settings.php:71
+msgid "Confirmo installation guide"
+msgstr ""
+
+#: includes/WC_Confirmo_Settings.php:76
+msgid "Here you can adjust the order statuses pairing to Confirmo payment statuses."
+msgstr ""
+
+#: includes/WC_Confirmo_Settings.php:76
+msgid "Please only modify these settings if you are confident in what you are doing."
+msgstr ""
+
+#: includes/WC_Confirmo_Settings.php:76
+msgid "To set up the order statuses, click "
+msgstr ""
+
+#: includes/WC_Confirmo_Settings.php:76
+msgid "click here"
+msgstr ""
+
+#: includes/WC_Confirmo_Settings.php:168
+msgid "Signs the callbacks Confirmo sends for Checkout payments. Applies to Confirmo Checkout only — Confirmo Subscribe webhooks are verified against Confirmo's published signing key and need nothing configured here."
+msgstr ""
+
+#: includes/WC_Confirmo_Settings.php:173
+msgid "16 letters and digits, as issued by Confirmo"
+msgstr ""
+
+#: includes/WC_Confirmo_Settings.php:207
+msgid "The currency in which funds will be credited and held in your account. Applies to Confirmo Checkout payments only — settlement for Confirmo Subscribe is configured in the Confirmo merchant portal."
+msgstr ""
+
+#: includes/WC_Confirmo_Settings.php:215
+msgid "The currency in which funds will be credited and held in your account. If you select  'Crypto Settlement (In Kind),' all payments will be retained in the cryptocurrency used by the customer during checkout (e.g., BTC, ETH). Withdrawals will always be made in the settlement currency, whether fiat or cryptocurrency. It is not possible to exchange or convert settlement currencies for withdrawals. Funds must be withdrawn in the same currency in which they are settled. You need to set the settlement currency in our administration in order to be able to withdraw funds. More information is available "
+msgstr ""
+
+#: includes/WC_Confirmo_Settings.php:284
+msgid "API key is required. Confirmo is hidden at checkout until one is saved."
+msgstr ""
+
+#: includes/WC_Confirmo_Settings.php:296
+msgid "Provided API key is not valid, please re-check it."
+msgstr ""
+
+#: includes/WC_Confirmo_Settings.php:297
+msgid "Provided API key is not valid, please re-check it. Your previously saved API key has been kept."
+msgstr ""
+
+#: includes/WC_Confirmo_Settings.php:315
+msgid "Callback Password must be the 16-character value (letters and digits) Confirmo issues. It was not saved."
+msgstr ""
+
+#: includes/WC_Confirmo_Settings.php:316
+msgid "Callback Password must be the 16-character value (letters and digits) Confirmo issues. It was not saved; your previously saved password has been kept."
+msgstr ""
+
+#: includes/WC_Confirmo_Settings.php:328
+msgid "Callback Password is required. Confirmo is hidden at checkout until one is saved."
+msgstr ""
+
+#: includes/WC_Confirmo_Settings.php:340
+msgid "Invalid settlement currency selected."
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Amount.php:38
+msgid "This subscription has no recurring amount, so it cannot be billed. Please contact the store."
+msgstr ""
+
+#. translators: %s: formatted minimum recurring amount
+#: includes/WC_Confirmo_Subscribe_Amount.php:49
+#, php-format
+msgid "The recurring total must be at least %s. Please adjust your order or contact the store."
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Amount.php:62
+msgid "The recurring total cannot be billed at this precision. Please contact the store."
+msgstr ""
+
+#. translators: %d: HTTP status code
+#: includes/WC_Confirmo_Subscribe_Api.php:67
+#, php-format
+msgid "Confirmo Subscribe API returned HTTP %d"
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Cancellation.php:68
+msgid "Confirmo cancels immediately — there is no cancel-at-period-end."
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Cancellation.php:92
+msgid "Confirmo: cancellation accepted."
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Cancellation.php:115
+msgid "Confirmo could not cancel this subscription — cancellation reversed."
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Cancellation.php:119
+msgid "Confirmo could not cancel this subscription. It is left cancelled here — check in Confirmo whether it is still billing."
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Checkout.php:32
+msgid "A subscription must be purchased on its own. Please empty your cart first."
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Checkout.php:36
+msgid "Your cart contains a subscription, which must be purchased on its own. Remove it to add other products."
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Checkout.php:68
+msgid "A subscription must be purchased on its own. Please remove the other items before checking out."
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Gateway.php:18
+#: includes/WC_Confirmo_Subscribe_Product.php:46
+#: includes/WC_Confirmo_Subscribe_Product.php:52
+msgid "Confirmo Subscribe"
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Gateway.php:19
+msgid "Sell recurring Confirmo Subscribe plans. Needs the Subscribe module enabled in Confirmo Payment settings as well as this gateway."
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Gateway.php:20
+#: public/js/confirmo-subscribe-blocks-integration.js:4
+msgid "Subscribe with crypto (Confirmo)"
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Gateway.php:50
+msgid "Offer Confirmo Subscribe at checkout"
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Gateway.php:52
+msgid "The Subscribe module must also be enabled in Confirmo Payment settings."
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Gateway.php:130
+msgid "This subscription is billed automatically by Confirmo and cannot be paid here."
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Gateway.php:156
+#: includes/WC_Confirmo_Subscribe_Gateway.php:186
+msgid "Could not start the subscription. Please try again."
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Gateway.php:184
+msgid "You already have an active subscription for this plan."
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Gateway.php:195
+msgid "Confirmo did not return a checkout link. Please try again."
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Gateway.php:202
+msgid "Awaiting Confirmo Subscribe checkout."
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Gateway.php:243
+msgid "This subscription is already active at Confirmo, so there is nothing to pay here."
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Gateway.php:248
+msgid "This subscription was closed at Confirmo and can no longer be paid. Please place a new order."
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Gateway.php:258
+msgid "Could not reopen the Confirmo checkout for this order. Please contact the store."
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Module.php:44
+msgid "Confirmo Subscribe needs the WooCommerce Subscriptions extension active."
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Plan.php:113
+msgid "This order has no Confirmo Subscribe plan."
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Plan.php:120
+msgid "A subscription must be purchased on its own. Please remove the other items from your order and try again."
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Plan.php:127
+msgid "This product is not set up for subscription payments. Please contact the store."
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Product.php:46
+msgid "could not load plans. Check the Confirmo API key in Confirmo Payment settings."
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Product.php:52
+msgid "no variable-price plans found. Create a plan in your Confirmo dashboard with a billing currency and no price, then reload this page."
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Product.php:57
+msgid "— Not a subscription —"
+msgstr ""
+
+#. translators: %s: plan name
+#: includes/WC_Confirmo_Subscribe_Product.php:71
+#, php-format
+msgid "%s (archived)"
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Product.php:82
+msgid "Confirmo Subscribe plan"
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Product.php:83
+msgid "Sell this product as a Confirmo Subscribe plan. The plan sets the billing currency and interval; this product sets the price, and the total at checkout is what Confirmo charges every cycle."
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Product.php:107
+msgid "This product carries a plan id that was never resolved against Confirmo, so checkout will be refused. Re-select the plan below and save."
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Product.php:112
+msgid "This product is mapped to a fixed-price plan, which this plugin no longer sells. Map it to a plan that has a billing currency and no price, or checkout will be refused."
+msgstr ""
+
+#. translators: 1: plan billing asset, 2: store currency
+#: includes/WC_Confirmo_Subscribe_Product.php:134
+#, php-format
+msgid "This plan bills in %1$s but the store currency is %2$s. Order totals would be recorded in %2$s for charges made in %1$s. Use a plan whose asset matches the store currency."
+msgstr ""
+
+#. translators: %d: number of decimals configured in WooCommerce
+#: includes/WC_Confirmo_Subscribe_Product.php:143
+#, php-format
+msgid "This store shows prices to %d decimal places, but Confirmo accepts at most 2. Checkout will be refused for totals it cannot represent."
+msgstr ""
+
+#. translators: %s: error message returned by the Confirmo API
+#: includes/WC_Confirmo_Subscribe_Product.php:188
+#, php-format
+msgid "Confirmo Subscribe: the selected plan could not be read from Confirmo (%s), so this product's plan mapping was left unchanged. Check the API key in Confirmo Payment settings and save again."
+msgstr ""
+
+#. translators: %s: billing interval reported by the Confirmo plan
+#: includes/WC_Confirmo_Subscribe_Product.php:199
+#, php-format
+msgid "Confirmo Subscribe: this plan bills every %s, which this plugin cannot represent in WooCommerce, so the mapping was left unchanged."
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Product.php:200
+msgid "(unspecified interval)"
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Product.php:307
+msgid "The billing interval is set by the Confirmo plan. This product owns its price, and the total at checkout is what Confirmo charges every cycle."
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Projection.php:23
+msgid "Confirmo: subscription activated."
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Projection.php:26
+msgid "Confirmo: subscription resumed."
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Projection.php:29
+msgid "Confirmo: subscription past due."
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Projection.php:32
+msgid "Confirmo: subscription canceled."
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Projection.php:35
+msgid "Confirmo: subscription expired."
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Projection.php:41
+msgid "Confirmo: recurring payment failed."
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Projection.php:75
+msgid "Confirmo: first cycle paid; recorded on the original order."
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Projection.php:87
+msgid "Confirmo: payment succeeded but the renewal order could not be created."
+msgstr ""
+
+#. translators: 1: amount Confirmo charged, 2: order total
+#: includes/WC_Confirmo_Subscribe_Projection.php:119
+#, php-format
+msgid "Confirmo charged %1$s, which does not match this order total of %2$s. The subscription price changed after the mandate was created; Confirmo bills the original amount."
+msgstr ""
+
+#. translators: %s: subscription status Confirmo reported
+#: includes/WC_Confirmo_Subscribe_Projection.php:164
+#, php-format
+msgid "Confirmo reported %s, which WooCommerce would not accept from the current status."
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Settings.php:25
+msgid "Confirmo Subscribe (Alpha)"
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Settings.php:32
+msgid "Enable Subscribe module"
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Settings.php:40
+msgid "Connection"
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Settings.php:50
+msgid "Alpha"
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Settings.php:51
+msgid "this module is still in development and the implementation may be adjusted in the future."
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Settings.php:59
+msgid "Settlement currency"
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Settings.php:60
+msgid "the Settlement Currency setting above applies to Confirmo Checkout payments only. Settlement for Subscribe is configured in the Confirmo merchant portal, not here."
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Settings.php:63
+msgid "Sell Confirmo Subscribe plans from your WooCommerce store. This module is off by default and does not affect the Confirmo Checkout payment gateway."
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Settings.php:69
+msgid "Enabling the module here loads the gateway. To offer it to subscribers, also enable Confirmo Subscribe in"
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Settings.php:71
+msgid "WooCommerce payment methods"
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Settings.php:77
+msgid "Switching the module off does not stop existing subscriptions. Confirmo continues to bill them, and while the module is off this store will not record those payments or pass on a cancellation — cancel them in Confirmo first."
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Settings.php:84
+msgid "Enable the Subscribe module"
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Settings.php:95
+msgid "Test connection"
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Settings.php:97
+msgid "Checks the Confirmo API key above against the Subscribe API."
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Settings.php:100
+msgid "Testing…"
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Settings.php:101
+msgid "Could not reach WordPress to run the test."
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Settings.php:153
+msgid "You do not have permission to test the connection."
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Settings.php:165
+msgid "Enter your Confirmo API key first."
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Settings.php:174
+msgid "check the Confirmo API key."
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Settings.php:181
+msgid "Connected, but no variable-price plans were found. Create a plan with a billing currency and no price in your Confirmo dashboard."
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Settings.php:186
+msgid "Connected."
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Settings.php:204
+msgid "Save Subscribe Settings"
+msgstr ""
+
+#: includes/WC_Confirmo_Subscribe_Webhook.php:177
+msgid "Confirmo reported a successful payment without a cycle number, so no renewal order was created for it. Check the payment in Confirmo."
+msgstr ""

@@ -33,9 +33,9 @@ class PaymentFlowTest extends ConfirmoTestCase
 
     public function testAPaidCallbackLeavesTheOrderPaid(): void
     {
-        $order = $this->makeOrder($this->makeSimpleProduct('25.00'));
+        $order = $this->makeCheckoutOrder($this->makeSimpleProduct('25.00'));
 
-        $this->stubApi('/api/v3/invoices/inv-1', ['id' => 'inv-1', 'reference' => (string) $order->get_id(), 'status' => 'PAID']);
+        $this->stubApi('/api/v3/invoices/inv-1', $this->invoiceFor($order, 'PAID'));
 
         $status = $this->postCallback(wp_json_encode([
             'id' => 'inv-1',
@@ -47,15 +47,11 @@ class PaymentFlowTest extends ConfirmoTestCase
         self::assertTrue(wc_get_order($order->get_id())->is_paid(), 'a paid invoice must leave the order paid');
     }
 
-    /**
-     * The status is read back from Confirmo, never taken from the callback body,
-     * so a forged body cannot mark an order paid.
-     */
     public function testTheOrderFollowsConfirmoNotTheCallbackBody(): void
     {
-        $order = $this->makeOrder($this->makeSimpleProduct('25.00'));
+        $order = $this->makeCheckoutOrder($this->makeSimpleProduct('25.00'));
 
-        $this->stubApi('/api/v3/invoices/inv-1', ['id' => 'inv-1', 'reference' => (string) $order->get_id(), 'status' => 'EXPIRED']);
+        $this->stubApi('/api/v3/invoices/inv-1', $this->invoiceFor($order, 'EXPIRED'));
 
         $status = $this->postCallback(wp_json_encode([
             'id' => 'inv-1',

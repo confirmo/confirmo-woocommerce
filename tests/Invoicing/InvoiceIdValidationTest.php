@@ -50,8 +50,8 @@ class InvoiceIdValidationTest extends ConfirmoTestCase
 
     public function testTheInvoiceLookupDoesNotFollowRedirects(): void
     {
-        $order = $this->makeOrder($this->makeSimpleProduct('25.00'));
-        $this->stubApi('/api/v3/invoices/inv-1', ['id' => 'inv-1', 'reference' => (string) $order->get_id(), 'status' => 'PAID']);
+        $order = $this->makeCheckoutOrder($this->makeSimpleProduct('25.00'));
+        $this->stubApi('/api/v3/invoices/inv-1', $this->invoiceFor($order, 'PAID'));
 
         $this->postCallback(wp_json_encode([
             'id' => 'inv-1',
@@ -66,8 +66,8 @@ class InvoiceIdValidationTest extends ConfirmoTestCase
     /** A real invoice of another order must not move this one. */
     public function testAnInvoiceOfAnotherOrderIsRejected(): void
     {
-        $order = $this->makeOrder($this->makeSimpleProduct('25.00'));
-        $this->stubApi('/api/v3/invoices/inv-1', ['id' => 'inv-1', 'reference' => '99999999', 'status' => 'PAID']);
+        $order = $this->makeCheckoutOrder($this->makeSimpleProduct('25.00'));
+        $this->stubApi('/api/v3/invoices/inv-1', ['reference' => '99999999'] + $this->invoiceFor($order, 'PAID'));
 
         $status = $this->postCallback(wp_json_encode([
             'id' => 'inv-1',

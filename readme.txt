@@ -4,7 +4,7 @@ Contributors: confirmoadm
 Tags: Confirmo, Cryptocurrency, Crypto, Crypto Payments, Payment Gateway
 Requires at least: 6.2
 Tested up to: 6.7
-Stable tag: 2.10.1
+Stable tag: 2.10.2
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -143,6 +143,13 @@ The most up-to-date Terms & Conditions are available on the Confirmo website in 
 
 == Changelog ==
 
+= 2.10.2 =
+* Security update.
+* Confirmo is no longer offered at checkout until both the API Key and the Callback Password are saved.
+* The settings page no longer displays the saved API Key and Callback Password. Leave a field empty to keep its saved value.
+* A Callback Password that is not the 16-character value Confirmo issues is no longer saved.
+* Removes unused code left over from the payment-button shortcode.
+
 = 2.10.1 =
 * Security update.
 
@@ -158,6 +165,9 @@ The most up-to-date Terms & Conditions are available on the Confirmo website in 
 * See the full release notes at https://github.com/confirmo/confirmo-woocommerce/releases
 
 == Upgrade Notice ==
+
+= 2.10.2 =
+Security update, recommended for all stores. Confirmo is no longer offered at checkout until both the API Key and the Callback Password are saved, so check that your Callback Password is set before upgrading. Download the latest release from https://github.com/confirmo/confirmo-woocommerce/releases and upload it via Plugins - Add New - Upload Plugin. Settings are preserved.
 
 = 2.10.1 =
 Security update, recommended for all stores. Download the latest release from https://github.com/confirmo/confirmo-woocommerce/releases and upload it via Plugins - Add New - Upload Plugin. Settings are preserved.

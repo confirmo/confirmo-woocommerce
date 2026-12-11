@@ -123,7 +123,6 @@ class WC_Confirmo_Gateway extends WC_Payment_Gateway
         $this->loader->addAction('admin_notices', [$this, 'callbackPasswordNotice']);
 
         $this->loader->addAction('template_redirect', [$this, 'handleNotification']);
-        $this->loader->addAction('template_redirect', [$this, 'customPaymentTemplateRedirect']);
 
         $this->loader->addAction('init', [$this, 'loadTextDomain']);
         $this->loader->addAction('plugins_loaded', [$this, 'updateDbCheck']);
@@ -254,61 +253,19 @@ class WC_Confirmo_Gateway extends WC_Payment_Gateway
         printf(
             '<div class="notice notice-error"><p><strong>%s</strong> %s <a href="%s">%s</a></p></div>',
             esc_html__('Confirmo:', 'confirmo-for-woocommerce'),
-            esc_html__('no Callback Password is set, so Confirmo payment notifications are rejected and paid orders will stay pending.', 'confirmo-for-woocommerce'),
+            esc_html__('no Callback Password is set, so Confirmo is hidden at checkout until one is saved.', 'confirmo-for-woocommerce'),
             esc_url(admin_url('admin.php?page=confirmo-payment')),
             esc_html__('Add your Callback Password', 'confirmo-for-woocommerce')
         );
     }
 
-    /**
-     * Creates redirect payment
-     *
-     * @return void
-     */
-    public function customPaymentTemplateRedirect(): void
+    public function is_available()
     {
-        global $wp_query;
-
-        if (isset($wp_query->query_vars['confirmo-custom-payment'])) {
-            if (!isset($_POST['currency'])) {
-                wp_die(esc_html(__('Error: Missing currency.', 'confirmo-for-woocommerce')));
-            }
-
-            if (!isset($_POST['amount'])) {
-                wp_die(esc_html(__('Error: Missing amount.', 'confirmo-for-woocommerce')));
-            }
-
-            $currency = sanitize_text_field(wp_unslash($_POST['currency']));
-            $amount = sanitize_text_field(wp_unslash($_POST['amount']));
-            $api_key = get_option('woocommerce_confirmo_api_key');
-
-            if (empty($api_key)) {
-                wp_die(esc_html(__('Error: API key is missing.', 'confirmo-for-woocommerce')));
-            }
-
-            $response = $this->createPayment($currency, $amount, $api_key);
-
-            if (is_wp_error($response)) {
-                wp_die(esc_html(__('Error:', 'confirmo-for-woocommerce') . ' ' . $response->get_error_message()));
-                return;
-            }
-
-            $response_body = wp_remote_retrieve_body($response);
-            $response_data = json_decode($response_body, true);
-
-            if ($response_data) {
-                $this->addDebugLog('custom-redirect-payment', wp_json_encode($response_data), 'create_payment');
-            } else {
-                $this->addDebugLog(null, "Missing order_id or response_data", 'create_payment');
-            }
-
-            if (isset($response_data['url'])) {
-                wp_redirect($response_data['url']);
-                exit;
-            } else {
-                wp_die(esc_html(__('Error: Payment URL not received.', 'confirmo-for-woocommerce')));
-            }
+        if ($this->apiKey === '' || $this->callbackPassword === '') {
+            return false;
         }
+
+        return parent::is_available();
     }
 
     /**
@@ -319,7 +276,6 @@ class WC_Confirmo_Gateway extends WC_Payment_Gateway
     public function addEndpoints(): void
     {
         add_rewrite_rule('^confirmo-notification/?', '?confirmo-notification=1', 'top');
-        add_rewrite_rule('^confirmo-custom-payment/?', 'index.php?confirmo-custom-payment=1', 'top');
     }
 
     /**
@@ -599,7 +555,6 @@ class WC_Confirmo_Gateway extends WC_Payment_Gateway
      */
     public function addQueryVars(array $query_vars): array
     {
-        $query_vars[] = 'confirmo-custom-payment';
         $query_vars[] = 'confirmo-notification';
         return $query_vars;
     }
@@ -700,7 +655,7 @@ class WC_Confirmo_Gateway extends WC_Payment_Gateway
             }
 
             // Invoice status verification via API Confirmo
-            $verified_status = $this->verifyInvoiceStatus($data['id'] ?? null, (string) $order->get_id());
+            $verified_status = $this->verifyInvoiceStatus($data['id'] ?? null, $order);
 
             // Checking if the states are compatible
             if ($verified_status !== false) {
@@ -911,12 +866,16 @@ class WC_Confirmo_Gateway extends WC_Payment_Gateway
      * Verifies invoice status against Confirmo API
      *
      * @param mixed $invoice_id
-     * @param string $order_reference
+     * @param WC_Order $order
      * @return false|mixed
      */
-    private function verifyInvoiceStatus($invoice_id, string $order_reference)
+    private function verifyInvoiceStatus($invoice_id, $order)
     {
         if (!is_string($invoice_id) || !preg_match('/^[A-Za-z0-9_-]{1,64}$/', $invoice_id)) {
+            return false;
+        }
+
+        if ($order->get_payment_method() !== $this->id) {
             return false;
         }
 
@@ -939,7 +898,13 @@ class WC_Confirmo_Gateway extends WC_Payment_Gateway
         $response_body = wp_remote_retrieve_body($response);
         $invoice_data = json_decode($response_body, true);
 
-        if (!isset($invoice_data['reference']) || (string) $invoice_data['reference'] !== $order_reference) {
+        if (!isset($invoice_data['reference']) || (string) $invoice_data['reference'] !== (string) $order->get_id()) {
+            return false;
+        }
+
+        if (!isset($invoice_data['merchantAmount']['amount'], $invoice_data['merchantAmount']['currency'])
+            || strtoupper((string) $invoice_data['merchantAmount']['currency']) !== strtoupper($order->get_currency())
+            || wc_format_decimal((string) $invoice_data['merchantAmount']['amount'], false, true) !== wc_format_decimal((string) $order->get_total(), false, true)) {
             return false;
         }
 
@@ -1051,43 +1016,6 @@ class WC_Confirmo_Gateway extends WC_Payment_Gateway
             }
         }
         return $array;
-    }
-
-    /**
-     * Creates payment (invoice) via Confirmo API
-     *
-     * @param string $currency
-     * @param string $amount
-     * @param string $api_key
-     * @return mixed
-     */
-    private function createPayment(string $currency, string $amount, string $api_key)
-    {
-        $notification_url = home_url('confirmo-notification');
-        $return_url = wc_get_cart_url();
-        $url = CONFIRMO_API_URL . '/api/v3/invoices';
-
-
-        $data = [
-            'settlement' => ['currency' => $currency],
-            'product' => ['name' => __('Custom Payment', 'confirmo-for-woocommerce'), 'description' => __('Payment via Confirmo Button', 'confirmo-for-woocommerce')],
-            'invoice' => ['currencyFrom' => $currency, 'amount' => $amount],
-            'notificationUrl' => $notification_url,
-            'returnUrl' => $return_url,
-            'reference' => 'custom-button-payment'
-        ];
-
-        $response = wp_remote_post($url, [
-            'headers' => [
-                'Authorization' => 'Bearer ' . $api_key,
-                'Content-Type' => 'application/json',
-                'X-Payment-Module' => 'WooCommerce'
-            ],
-            'body' => wp_json_encode($data),
-            'redirection' => 0,
-        ]);
-
-        return $response;
     }
 
 }

@@ -19,7 +19,7 @@ class StatusMappingTest extends ConfirmoTestCase
 
     public function testABlockedInvoiceFailsTheOrderAndSaysWhy(): void
     {
-        $order = $this->makeOrder($this->makeSimpleProduct('25.00'));
+        $order = $this->makeCheckoutOrder($this->makeSimpleProduct('25.00'));
 
         $this->callbackWithConfirmoSaying($order, 'BLOCKED');
 
@@ -32,7 +32,7 @@ class StatusMappingTest extends ConfirmoTestCase
     public function testAStoreWithAnOlderMappingStillMapsBlocked(): void
     {
         $this->saveMapping(self::MAPPING_WITHOUT_NEWER_STATUSES);
-        $order = $this->makeOrder($this->makeSimpleProduct('25.00'));
+        $order = $this->makeCheckoutOrder($this->makeSimpleProduct('25.00'));
 
         $this->callbackWithConfirmoSaying($order, 'BLOCKED');
 
@@ -42,7 +42,7 @@ class StatusMappingTest extends ConfirmoTestCase
     public function testAStoreWithAnOlderMappingStillMapsPendingVerification(): void
     {
         $this->saveMapping(self::MAPPING_WITHOUT_NEWER_STATUSES);
-        $order = $this->makeOrder($this->makeSimpleProduct('25.00'));
+        $order = $this->makeCheckoutOrder($this->makeSimpleProduct('25.00'));
 
         $this->callbackWithConfirmoSaying($order, 'PENDING_VERIFICATION');
 
@@ -52,7 +52,7 @@ class StatusMappingTest extends ConfirmoTestCase
     public function testAMerchantsOwnMappingWinsOverTheDefault(): void
     {
         $this->saveMapping(['blocked' => 'cancelled'] + self::MAPPING_WITHOUT_NEWER_STATUSES);
-        $order = $this->makeOrder($this->makeSimpleProduct('25.00'));
+        $order = $this->makeCheckoutOrder($this->makeSimpleProduct('25.00'));
 
         $this->callbackWithConfirmoSaying($order, 'BLOCKED');
 
@@ -77,7 +77,7 @@ class StatusMappingTest extends ConfirmoTestCase
 
     private function callbackWithConfirmoSaying(WC_Order $order, string $status): void
     {
-        $this->stubApi('/api/v3/invoices/inv-1', ['id' => 'inv-1', 'reference' => (string) $order->get_id(), 'status' => $status]);
+        $this->stubApi('/api/v3/invoices/inv-1', $this->invoiceFor($order, $status));
 
         $response = $this->postCallback(wp_json_encode([
             'id' => 'inv-1',
